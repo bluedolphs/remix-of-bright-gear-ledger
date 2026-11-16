@@ -15,8 +15,15 @@ import { Route as CabangRouteImport } from './routes/cabang'
 import { Route as KeranjangRouteImport } from './routes/keranjang'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminKaryawanRouteImport } from './routes/admin.karyawan'
+import { Route as AdminPelangganRouteImport } from './routes/admin.pelanggan'
+import { Route as AdminPembelianRouteImport } from './routes/admin.pembelian'
+import { Route as AdminPenjualanRouteImport } from './routes/admin.penjualan'
 import { Route as AdminProdukRouteImport } from './routes/admin.produk'
+import { Route as AdminQueryRouteImport } from './routes/admin.query'
 import { Route as AdminStokRouteImport } from './routes/admin.stok'
+import { Route as AdminStrukturRouteImport } from './routes/admin.struktur'
+import { Route as AdminSupplierRouteImport } from './routes/admin.supplier'
 import { Route as PesananIdRouteImport } from './routes/pesanan.$id'
 import { Route as ProdukIndexRouteImport } from './routes/produk.index'
 import { Route as ProdukIdRouteImport } from './routes/produk.$id'
@@ -51,14 +58,49 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminKaryawanRoute = AdminKaryawanRouteImport.update({
+  id: '/karyawan',
+  path: '/karyawan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPelangganRoute = AdminPelangganRouteImport.update({
+  id: '/pelanggan',
+  path: '/pelanggan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPembelianRoute = AdminPembelianRouteImport.update({
+  id: '/pembelian',
+  path: '/pembelian',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPenjualanRoute = AdminPenjualanRouteImport.update({
+  id: '/penjualan',
+  path: '/penjualan',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminProdukRoute = AdminProdukRouteImport.update({
   id: '/produk',
   path: '/produk',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminQueryRoute = AdminQueryRouteImport.update({
+  id: '/query',
+  path: '/query',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminStokRoute = AdminStokRouteImport.update({
   id: '/stok',
   path: '/stok',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStrukturRoute = AdminStrukturRouteImport.update({
+  id: '/struktur',
+  path: '/struktur',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSupplierRoute = AdminSupplierRouteImport.update({
+  id: '/supplier',
+  path: '/supplier',
   getParentRoute: () => AdminRoute,
 } as any)
 const PesananIdRoute = PesananIdRouteImport.update({
@@ -83,8 +125,15 @@ export interface FileRoutesByFullPath {
   '/cabang': typeof CabangRoute
   '/keranjang': typeof KeranjangRoute
   '/login': typeof LoginRoute
+  '/admin/karyawan': typeof AdminKaryawanRoute
+  '/admin/pelanggan': typeof AdminPelangganRoute
+  '/admin/pembelian': typeof AdminPembelianRoute
+  '/admin/penjualan': typeof AdminPenjualanRoute
   '/admin/produk': typeof AdminProdukRoute
+  '/admin/query': typeof AdminQueryRoute
   '/admin/stok': typeof AdminStokRoute
+  '/admin/struktur': typeof AdminStrukturRoute
+  '/admin/supplier': typeof AdminSupplierRoute
   '/pesanan/$id': typeof PesananIdRoute
   '/produk/$id': typeof ProdukIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -95,8 +144,15 @@ export interface FileRoutesByTo {
   '/cabang': typeof CabangRoute
   '/keranjang': typeof KeranjangRoute
   '/login': typeof LoginRoute
+  '/admin/karyawan': typeof AdminKaryawanRoute
+  '/admin/pelanggan': typeof AdminPelangganRoute
+  '/admin/pembelian': typeof AdminPembelianRoute
+  '/admin/penjualan': typeof AdminPenjualanRoute
   '/admin/produk': typeof AdminProdukRoute
+  '/admin/query': typeof AdminQueryRoute
   '/admin/stok': typeof AdminStokRoute
+  '/admin/struktur': typeof AdminStrukturRoute
+  '/admin/supplier': typeof AdminSupplierRoute
   '/pesanan/$id': typeof PesananIdRoute
   '/produk/$id': typeof ProdukIdRoute
   '/admin': typeof AdminIndexRoute
@@ -109,8 +165,15 @@ export interface FileRoutesById {
   '/cabang': typeof CabangRoute
   '/keranjang': typeof KeranjangRoute
   '/login': typeof LoginRoute
+  '/admin/karyawan': typeof AdminKaryawanRoute
+  '/admin/pelanggan': typeof AdminPelangganRoute
+  '/admin/pembelian': typeof AdminPembelianRoute
+  '/admin/penjualan': typeof AdminPenjualanRoute
   '/admin/produk': typeof AdminProdukRoute
+  '/admin/query': typeof AdminQueryRoute
   '/admin/stok': typeof AdminStokRoute
+  '/admin/struktur': typeof AdminStrukturRoute
+  '/admin/supplier': typeof AdminSupplierRoute
   '/pesanan/$id': typeof PesananIdRoute
   '/produk/$id': typeof ProdukIdRoute
   '/admin/': typeof AdminIndexRoute
@@ -124,8 +187,15 @@ export interface FileRouteTypes {
     | '/cabang'
     | '/keranjang'
     | '/login'
+    | '/admin/karyawan'
+    | '/admin/pelanggan'
+    | '/admin/pembelian'
+    | '/admin/penjualan'
     | '/admin/produk'
+    | '/admin/query'
     | '/admin/stok'
+    | '/admin/struktur'
+    | '/admin/supplier'
     | '/pesanan/$id'
     | '/produk/$id'
     | '/admin/'
@@ -136,8 +206,15 @@ export interface FileRouteTypes {
     | '/cabang'
     | '/keranjang'
     | '/login'
+    | '/admin/karyawan'
+    | '/admin/pelanggan'
+    | '/admin/pembelian'
+    | '/admin/penjualan'
     | '/admin/produk'
+    | '/admin/query'
     | '/admin/stok'
+    | '/admin/struktur'
+    | '/admin/supplier'
     | '/pesanan/$id'
     | '/produk/$id'
     | '/admin'
@@ -149,8 +226,15 @@ export interface FileRouteTypes {
     | '/cabang'
     | '/keranjang'
     | '/login'
+    | '/admin/karyawan'
+    | '/admin/pelanggan'
+    | '/admin/pembelian'
+    | '/admin/penjualan'
     | '/admin/produk'
+    | '/admin/query'
     | '/admin/stok'
+    | '/admin/struktur'
+    | '/admin/supplier'
     | '/pesanan/$id'
     | '/produk/$id'
     | '/admin/'
@@ -212,6 +296,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/karyawan': {
+      id: '/admin/karyawan'
+      path: '/karyawan'
+      fullPath: '/admin/karyawan'
+      preLoaderRoute: typeof AdminKaryawanRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pelanggan': {
+      id: '/admin/pelanggan'
+      path: '/pelanggan'
+      fullPath: '/admin/pelanggan'
+      preLoaderRoute: typeof AdminPelangganRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pembelian': {
+      id: '/admin/pembelian'
+      path: '/pembelian'
+      fullPath: '/admin/pembelian'
+      preLoaderRoute: typeof AdminPembelianRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/penjualan': {
+      id: '/admin/penjualan'
+      path: '/penjualan'
+      fullPath: '/admin/penjualan'
+      preLoaderRoute: typeof AdminPenjualanRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/produk': {
       id: '/admin/produk'
       path: '/produk'
@@ -219,11 +331,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProdukRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/query': {
+      id: '/admin/query'
+      path: '/query'
+      fullPath: '/admin/query'
+      preLoaderRoute: typeof AdminQueryRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/stok': {
       id: '/admin/stok'
       path: '/stok'
       fullPath: '/admin/stok'
       preLoaderRoute: typeof AdminStokRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/struktur': {
+      id: '/admin/struktur'
+      path: '/struktur'
+      fullPath: '/admin/struktur'
+      preLoaderRoute: typeof AdminStrukturRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/supplier': {
+      id: '/admin/supplier'
+      path: '/supplier'
+      fullPath: '/admin/supplier'
+      preLoaderRoute: typeof AdminSupplierRouteImport
       parentRoute: typeof AdminRoute
     }
     '/pesanan/$id': {
@@ -251,14 +384,28 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminKaryawanRoute: typeof AdminKaryawanRoute
+  AdminPelangganRoute: typeof AdminPelangganRoute
+  AdminPembelianRoute: typeof AdminPembelianRoute
+  AdminPenjualanRoute: typeof AdminPenjualanRoute
   AdminProdukRoute: typeof AdminProdukRoute
+  AdminQueryRoute: typeof AdminQueryRoute
   AdminStokRoute: typeof AdminStokRoute
+  AdminStrukturRoute: typeof AdminStrukturRoute
+  AdminSupplierRoute: typeof AdminSupplierRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminKaryawanRoute: AdminKaryawanRoute,
+  AdminPelangganRoute: AdminPelangganRoute,
+  AdminPembelianRoute: AdminPembelianRoute,
+  AdminPenjualanRoute: AdminPenjualanRoute,
   AdminProdukRoute: AdminProdukRoute,
+  AdminQueryRoute: AdminQueryRoute,
   AdminStokRoute: AdminStokRoute,
+  AdminStrukturRoute: AdminStrukturRoute,
+  AdminSupplierRoute: AdminSupplierRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 

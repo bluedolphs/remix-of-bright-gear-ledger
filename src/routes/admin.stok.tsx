@@ -28,8 +28,12 @@ function StokAdmin() {
 
   async function simpan(id_produk: string) {
     const jumlah = edit[id_produk];
+    if (jumlah === undefined) return;
     const { error } = await supabase.from("stok").update({ jumlah }).eq("id_cabang", cabang).eq("id_produk", id_produk);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     toast.success(`Stok ${id_produk} di ${cabang} = ${jumlah}`);
     setEdit((e) => {
       const n = { ...e };
