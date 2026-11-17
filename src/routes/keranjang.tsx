@@ -61,8 +61,8 @@ function KeranjangPage() {
         toast.error(res.pesan);
         return;
       }
+      await navigate({ to: "/pesanan/$id", params: { id: res.id_penjualan } });
       clear();
-      navigate({ to: "/pesanan/$id", params: { id: res.id_penjualan } });
     } catch (err) {
       toast.error("Data belum lengkap atau tidak valid. Periksa kembali formulir.");
       console.error(err);
