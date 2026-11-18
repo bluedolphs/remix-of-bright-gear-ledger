@@ -14,6 +14,8 @@ import { DataTable } from "@/components/admin/DataTable";
 import { useAdminQuery } from "@/components/admin/useAdmin";
 import { IdChip } from "@/components/site/IdChip";
 import { formatRupiah, formatTanggal } from "@/lib/format";
+import { TombolEkspor } from "@/components/admin/TombolEkspor";
+import { laporanPembelian, type TransaksiPembelian } from "@/lib/laporan-excel";
 
 export const Route = createFileRoute("/admin/pembelian")({ component: Page });
 
@@ -21,6 +23,19 @@ type Item = { id_produk: string; jumlah: number };
 type Form = { id_supplier: string; id_cabang: string; id_karyawan: string; items: Item[] };
 
 const KOSONG: Form = { id_supplier: "SUP01", id_cabang: "CBG01", id_karyawan: "", items: [{ id_produk: "PRD001", jumlah: 1 }] };
+
+async function eksporPembelian() {
+  const [p, s] = await Promise.all([
+    supabase
+      .from("pembelian")
+      .select("*, supplier(nama_supplier), cabang(nama_cabang), karyawan(nama_karyawan), detail_pembelian(id_detail_pembelian, id_produk, jumlah, harga_satuan, subtotal, produk(nama_produk))")
+      .order("id_pembelian"),
+    supabase.from("v_pembelian_per_supplier").select("*"),
+  ]);
+  const error = p.error ?? s.error;
+  if (error) throw error;
+  return laporanPembelian({ pembelian: (p.data ?? []) as TransaksiPembelian[], perSupplier: s.data ?? [] });
+}
 
 function Page() {
   const qc = useQueryClient();
@@ -68,7 +83,10 @@ function Page() {
   return (
     <div className="space-y-6">
       <PageHeader eyebrow="Tabel pembelian + detail_pembelian" title="Pembelian ke supplier">
-        <Button onClick={() => setForm(KOSONG)}><Plus /> Pembelian baru</Button>
+        <div className="flex flex-wrap gap-2">
+          <TombolEkspor jenis="pembelian" label="Laporan Pembelian" buatLembar={eksporPembelian} />
+          <Button onClick={() => setForm(KOSONG)}><Plus /> Pembelian baru</Button>
+        </div>
       </PageHeader>
       <DataTable
         rows={q.data}

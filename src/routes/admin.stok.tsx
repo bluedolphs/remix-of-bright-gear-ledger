@@ -10,10 +10,23 @@ import { DataTable } from "@/components/admin/DataTable";
 import { useAdminQuery } from "@/components/admin/useAdmin";
 import { IdChip } from "@/components/site/IdChip";
 import { cn } from "@/lib/utils";
+import { TombolEkspor } from "@/components/admin/TombolEkspor";
+import { laporanStok } from "@/lib/laporan-excel";
 
 export const Route = createFileRoute("/admin/stok")({
   component: StokAdmin,
 });
+
+async function eksporStok() {
+  const [s, c, m] = await Promise.all([
+    supabase.from("v_stok_per_cabang").select("*"),
+    supabase.from("cabang").select("id_cabang, nama_cabang").order("id_cabang"),
+    supabase.from("v_stok_menipis").select("*"),
+  ]);
+  const error = s.error ?? c.error ?? m.error;
+  if (error) throw error;
+  return laporanStok({ stok: s.data ?? [], cabang: c.data ?? [], menipis: m.data ?? [] });
+}
 
 function StokAdmin() {
   const qc = useQueryClient();
@@ -45,7 +58,9 @@ function StokAdmin() {
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Tabel stok · PK (id_cabang, id_produk)" title="Stok cabang" />
+      <PageHeader eyebrow="Tabel stok · PK (id_cabang, id_produk)" title="Stok cabang">
+        <TombolEkspor jenis="stok" label="Laporan Stok Semua Cabang" buatLembar={eksporStok} />
+      </PageHeader>
       <div className="flex flex-wrap gap-2">
         {(daftarCabang.data ?? []).map((c) => (
           <button

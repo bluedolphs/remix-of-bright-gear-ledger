@@ -7,9 +7,31 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { DataTable } from "@/components/admin/DataTable";
 import { useAdminQuery } from "@/components/admin/useAdmin";
 import { IdChip } from "@/components/site/IdChip";
+import { TombolEkspor } from "@/components/admin/TombolEkspor";
+import { laporanPenjualan, type TransaksiPenjualan } from "@/lib/laporan-excel";
 import { formatRupiah, formatTanggal } from "@/lib/format";
 
 export const Route = createFileRoute("/admin/penjualan")({ component: Page });
+
+async function eksporPenjualan() {
+  const [t, c, b, p] = await Promise.all([
+    supabase
+      .from("penjualan")
+      .select("*, pelanggan(nama_pelanggan), cabang(nama_cabang), karyawan(nama_karyawan), detail_penjualan(id_detail_penjualan, id_produk, jumlah, harga_satuan, subtotal, produk(nama_produk))")
+      .order("id_penjualan"),
+    supabase.from("v_penjualan_per_cabang").select("*"),
+    supabase.from("v_penjualan_per_bulan").select("*"),
+    supabase.from("v_produk_terlaris").select("*"),
+  ]);
+  const error = t.error ?? c.error ?? b.error ?? p.error;
+  if (error) throw error;
+  return laporanPenjualan({
+    transaksi: (t.data ?? []) as TransaksiPenjualan[],
+    perCabang: c.data ?? [],
+    perBulan: b.data ?? [],
+    terlaris: p.data ?? [],
+  });
+}
 
 function Page() {
   const qc = useQueryClient();
@@ -34,7 +56,9 @@ function Page() {
 
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Tabel penjualan + detail_penjualan" title="Penjualan" />
+      <PageHeader eyebrow="Tabel penjualan + detail_penjualan" title="Penjualan">
+        <TombolEkspor jenis="penjualan" label="Laporan Penjualan" buatLembar={eksporPenjualan} />
+      </PageHeader>
       <DataTable
         rows={q.data}
         loading={q.isLoading}
