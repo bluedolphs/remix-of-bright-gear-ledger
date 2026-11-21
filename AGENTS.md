@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Storefront catalog reads go through server functions in `src/lib/katalog.functions.ts` using an anon publishable client; base tables expose only active products and never `harga_beli` to the public, while signed-in admins read directly via admin RLS. Why: keeps purchase prices private and the public rules narrow.
