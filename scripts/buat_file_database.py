@@ -45,8 +45,10 @@ lengkap = kepala("DATABASE LENGKAP (struktur + data + trigger + query)") + "".jo
 subprocess.run(["psql", PGURL, "-v", "ON_ERROR_STOP=1", "-q", "-f", str(OUT / "00_database_lengkap.sql")], check=True, capture_output=True)
 
 def q(sql):
-    r = subprocess.run(["psql", PGURL, "-X", "--csv", "-c", sql], check=True, capture_output=True, text=True)
-    return pd.read_csv(io.StringIO(r.stdout), dtype=str, keep_default_na=False)
+    # Tanggal ditampilkan dalam jam WIB, sama seperti di prototype.
+    r = subprocess.run(["psql", PGURL, "-X", "-q", "--csv", "-c", "SET TIME ZONE 'Asia/Jakarta'", "-c", sql], check=True, capture_output=True, text=True)
+    df = pd.read_csv(io.StringIO(r.stdout), dtype=str, keep_default_na=False)
+    return df.apply(lambda col: col.str.replace(r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\+07$", r"\1", regex=True))
 
 TABEL = {
     "kategori": "Kategori produk (TV, kulkas, AC, ...)", "merek": "Merek / brand produk",

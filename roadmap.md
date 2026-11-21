@@ -1,6 +1,8 @@
 # Roadmap
-- [ ] Pastikan aplikasi jalan (build, halaman toko & admin)
-- [ ] Uji checkout, login admin, halaman admin
-- [ ] Form pembelian baru di menu Pembelian
-- [ ] File SQL terpisah (struktur, data, query) + file Excel untuk tugas
-- [ ] Test: query di aplikasi sama dengan view di database
+- [x] Pastikan aplikasi jalan (build, halaman toko & admin)
+- [x] Uji checkout, login admin, halaman admin
+- [x] Form pembelian baru di menu Pembelian
+- [x] File SQL terpisah (struktur, data, query) + file Excel untuk tugas
+- [x] Test: query di aplikasi sama dengan view di database
+- [x] Ekspor Excel laporan penjualan, stok, pembelian
+- [x] Database Microsoft Access (.accdb) sama dengan prototype
