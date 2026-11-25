@@ -6,3 +6,4 @@
 - [x] Test: query di aplikasi sama dengan view di database
 - [x] Ekspor Excel laporan penjualan, stok, pembelian
 - [x] Database Microsoft Access (.accdb) sama dengan prototype
+- [x] Tambahkan master tax dan relasi PPN pada salinan Excel kiriman; periksa rumus dan data asli.
