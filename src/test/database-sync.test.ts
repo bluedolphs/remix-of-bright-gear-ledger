@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { LAPORAN } from "@/lib/laporan";
 import { ID_FORMAT, buatId, idValid } from "@/lib/id-format";
 
-const sql = readFileSync(resolve(__dirname, "../../drizzle/migrations/0000_migration.sql"), "utf8");
+const sql = readFileSync(resolve(__dirname, "../../db/prototype_database.sql"), "utf8");
 const rapikan = (s: string) => s.replace(/\s+/g, " ").trim();
 
 describe("Query laporan di aplikasi sama dengan view di database", () => {

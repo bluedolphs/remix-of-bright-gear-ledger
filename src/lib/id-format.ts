@@ -1,6 +1,6 @@
 /**
  * ID format for every table. Must stay identical to the DEFAULT expressions and
- * seed data in drizzle/migrations/0000_migration.sql.
+ * seed data in db/prototype_database.sql.
  */
 export const ID_FORMAT = {
   kategori: { prefix: "KTG", digits: 2, contoh: "KTG01" },

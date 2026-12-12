@@ -1,7 +1,7 @@
 import { PGlite } from "@electric-sql/pglite";
 import { readFileSync, writeFileSync } from "node:fs";
 const db = new PGlite();
-await db.exec(readFileSync("/dev-server/drizzle/migrations/0000_migration.sql", "utf8"));
+await db.exec(readFileSync("/dev-server/db/prototype_database.sql", "utf8"));
 const tabel = ["kategori","merek","supplier","cabang","produk","stok","pelanggan","karyawan","penjualan","detail_penjualan","pembelian","detail_pembelian"];
 const out: any = { tabel: {}, kolom: {}, fk: [], pk: {} };
 for (const t of tabel) {

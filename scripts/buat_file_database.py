@@ -1,5 +1,5 @@
 """
-Membuat file database untuk tugas dari drizzle/migrations/0000_migration.sql:
+Membuat file database untuk tugas dari db/prototype_database.sql:
   01_struktur_tabel.sql, 02_data_awal.sql, 03_trigger_dan_fungsi.sql, 04_query_laporan.sql,
   00_database_lengkap.sql (gabungan) dan database_nusa_elektronika.xlsx.
 Pemakaian: PGURL=<koneksi postgres kosong> python3 scripts/buat_file_database.py <folder_output>
@@ -15,7 +15,7 @@ from openpyxl.utils import get_column_letter
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 PGURL = os.environ["PGURL"]
-SRC = (ROOT / "drizzle/migrations/0000_migration.sql").read_text().splitlines(keepends=True)
+SRC = (ROOT / "db/prototype_database.sql").read_text().splitlines(keepends=True)
 
 def cari(teks):
     return next(i for i, l in enumerate(SRC) if teks in l)

@@ -1,6 +1,6 @@
 /**
  * Query laporan. Teks `sql` di sini harus sama persis dengan isi
- * CREATE VIEW di drizzle/migrations/0000_migration.sql (dicek oleh test).
+ * CREATE VIEW di db/prototype_database.sql (dicek oleh test).
  * Prototype membaca hasilnya lewat view yang sama.
  */
 export type Laporan = {
