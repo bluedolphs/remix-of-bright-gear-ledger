@@ -9,3 +9,4 @@
 - [x] Tambahkan master tax dan relasi PPN pada salinan Excel kiriman; periksa rumus dan data asli.
 - [x] Remix: isi ulang database yang kosong dengan data awal, sumber SQL dipindah ke db/prototype_database.sql
 - [x] Setiap pendaftaran email/kata sandi otomatis mendapat role admin; trigger, akses dashboard, dan tes aturan sudah diverifikasi
+- [x] Checkout static SPA: insert/select langsung via Supabase client dengan RLS token; pelanggan baru/lama, konfirmasi refresh, privasi tanpa token, trigger, dan pembersihan data uji terverifikasi

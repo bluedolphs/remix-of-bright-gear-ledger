@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.fn_detail_penjualan_masuk() FROM PUBLIC, anon, authenticated;

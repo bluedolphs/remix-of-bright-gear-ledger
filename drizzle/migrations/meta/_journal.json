@@ -15,6 +15,20 @@
       "when": 1797128100214,
       "tag": "0001_admin_untuk_pendaftaran_email",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797128905037,
+      "tag": "0002_checkout_langsung_dengan_rls_tamu",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797129061256,
+      "tag": "0003_batasi_pemanggilan_trigger_penjualan",
+      "breakpoints": true
     }
   ]
 }

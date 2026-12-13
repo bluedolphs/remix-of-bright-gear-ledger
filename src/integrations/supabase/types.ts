@@ -288,6 +288,7 @@ export type Database = {
       pelanggan: {
         Row: {
           alamat: string | null
+          checkout_token: string | null
           email: string | null
           id_pelanggan: string
           kota: string | null
@@ -298,6 +299,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           alamat?: string | null
+          checkout_token?: string | null
           email?: string | null
           id_pelanggan?: string
           kota?: string | null
@@ -307,6 +309,7 @@ export type Database = {
         }
         Update: {
           alamat?: string | null
+          checkout_token?: string | null
           email?: string | null
           id_pelanggan?: string
           kota?: string | null
@@ -406,6 +409,7 @@ export type Database = {
       }
       penjualan: {
         Row: {
+          checkout_token: string | null
           id_cabang: string
           id_karyawan: string | null
           id_pelanggan: string
@@ -418,6 +422,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          checkout_token?: string | null
           id_cabang: string
           id_karyawan?: string | null
           id_pelanggan: string
@@ -429,6 +434,7 @@ export type Database = {
           total?: number
         }
         Update: {
+          checkout_token?: string | null
           id_cabang?: string
           id_karyawan?: string | null
           id_pelanggan?: string
@@ -830,6 +836,7 @@ export type Database = {
         }
         Returns: string
       }
+      checkout_header: { Args: { p_name: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

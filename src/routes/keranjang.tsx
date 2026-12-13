@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -13,7 +12,7 @@ import { IdChip } from "@/components/site/IdChip";
 import { useCart } from "@/lib/cart";
 import { cabangQuery } from "@/lib/katalog";
 import { formatRupiah } from "@/lib/format";
-import { buatPesananOnline } from "@/lib/toko.functions";
+import { buatPesananOnline } from "@/lib/pesanan";
 
 export const Route = createFileRoute("/keranjang")({
   head: () => ({
@@ -35,7 +34,6 @@ function KeranjangPage() {
   const { items, total, setJumlah, remove, clear } = useCart();
   const { data: cabang } = useQuery(cabangQuery);
   const navigate = useNavigate();
-  const kirim = useServerFn(buatPesananOnline);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     nama: "",
@@ -54,13 +52,10 @@ function KeranjangPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await kirim({
-        data: { ...form, items: items.map((i) => ({ id_produk: i.id_produk, jumlah: i.jumlah })) },
+      const res = await buatPesananOnline({
+        ...form,
+        items: items.map((i) => ({ id_produk: i.id_produk, jumlah: i.jumlah })),
       });
-      if (!res.ok) {
-        toast.error(res.pesan);
-        return;
-      }
       await navigate({ to: "/pesanan/$id", params: { id: res.id_penjualan } });
       clear();
     } catch (err) {

@@ -1,17 +1,13 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { IdChip } from "@/components/site/IdChip";
-import { ambilPesanan } from "@/lib/toko.functions";
+import { ambilPesanan } from "@/lib/pesanan";
 import { formatRupiah, formatTanggal } from "@/lib/format";
 
 export const Route = createFileRoute("/pesanan/$id")({
-  loader: async ({ params }) => {
-    const p = await ambilPesanan({ data: { id: params.id } });
-    if (!p) throw notFound();
-    return p;
-  },
   head: ({ params }) => ({
     meta: [
       { title: `Pesanan ${params.id} — Nusa Elektronika` },
@@ -23,19 +19,57 @@ export const Route = createFileRoute("/pesanan/$id")({
       { name: "robots", content: "noindex" },
     ],
   }),
-  notFoundComponent: () => (
-    <SiteLayout>
-      <div className="mx-auto max-w-xl px-4 py-24 text-center">
-        <h1 className="text-3xl font-black">Pesanan tidak ditemukan</h1>
-        <Link to="/produk" className="mt-4 inline-block text-primary hover:underline">Kembali belanja</Link>
-      </div>
-    </SiteLayout>
-  ),
   component: PesananPage,
 });
 
+type Pesanan = NonNullable<Awaited<ReturnType<typeof ambilPesanan>>>;
+
 function PesananPage() {
-  const p = Route.useLoaderData();
+  const { id } = Route.useParams();
+  const [pesanan, setPesanan] = useState<Pesanan | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let aktif = true;
+    setLoading(true);
+    ambilPesanan(id)
+      .then((data) => {
+        if (aktif) setPesanan(data);
+      })
+      .catch(() => {
+        if (aktif) setPesanan(null);
+      })
+      .finally(() => {
+        if (aktif) setLoading(false);
+      });
+    return () => {
+      aktif = false;
+    };
+  }, [id]);
+
+  if (loading) {
+    return (
+      <SiteLayout>
+        <div className="grid min-h-[50vh] place-items-center px-4 text-muted-foreground">Memuat pesanan...</div>
+      </SiteLayout>
+    );
+  }
+
+  if (!pesanan) {
+    return (
+      <SiteLayout>
+        <div className="mx-auto max-w-xl px-4 py-24 text-center">
+          <h1 className="text-3xl font-black">Pesanan tidak ditemukan</h1>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Konfirmasi hanya tersedia di browser yang digunakan saat checkout.
+          </p>
+          <Link to="/produk" className="mt-4 inline-block text-primary hover:underline">Kembali belanja</Link>
+        </div>
+      </SiteLayout>
+    );
+  }
+
+  const p = pesanan;
   return (
     <SiteLayout>
       <div className="mx-auto max-w-3xl px-4 py-12">

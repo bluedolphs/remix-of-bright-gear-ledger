@@ -70,7 +70,8 @@ CREATE TABLE public.pelanggan (
   email          TEXT,
   alamat         TEXT,
   kota           TEXT,
-  tanggal_daftar DATE NOT NULL DEFAULT CURRENT_DATE
+  tanggal_daftar DATE NOT NULL DEFAULT CURRENT_DATE,
+  checkout_token TEXT
 );
 
 CREATE TABLE public.karyawan (
@@ -94,7 +95,8 @@ CREATE TABLE public.penjualan (
   kanal             TEXT NOT NULL DEFAULT 'Toko' CHECK (kanal IN ('Toko', 'Online')),
   metode_pembayaran TEXT NOT NULL CHECK (metode_pembayaran IN ('Tunai', 'Debit', 'Kartu Kredit', 'Transfer Bank', 'QRIS')),
   status            TEXT NOT NULL DEFAULT 'Selesai' CHECK (status IN ('Diproses', 'Selesai', 'Dibatalkan')),
-  total             NUMERIC(14,2) NOT NULL DEFAULT 0
+  total             NUMERIC(14,2) NOT NULL DEFAULT 0,
+  checkout_token    TEXT
 );
 
 CREATE TABLE public.detail_penjualan (
@@ -131,6 +133,8 @@ CREATE INDEX idx_penjualan_cabang ON public.penjualan(id_cabang);
 CREATE INDEX idx_penjualan_pelanggan ON public.penjualan(id_pelanggan);
 CREATE INDEX idx_detail_penjualan_penjualan ON public.detail_penjualan(id_penjualan);
 CREATE INDEX idx_detail_pembelian_pembelian ON public.detail_pembelian(id_pembelian);
+CREATE INDEX pelanggan_checkout_token_idx ON public.pelanggan(checkout_token) WHERE checkout_token IS NOT NULL;
+CREATE INDEX penjualan_checkout_token_idx ON public.penjualan(checkout_token) WHERE checkout_token IS NOT NULL;
 
 -- =====================================================================
 -- DATA AWAL
@@ -337,7 +341,7 @@ UPDATE public.pembelian pb SET total = COALESCE((SELECT SUM(d.subtotal) FROM pub
 -- TRIGGER: STOK & TOTAL OTOMATIS (dibuat setelah data awal)
 -- =====================================================================
 CREATE OR REPLACE FUNCTION public.fn_detail_penjualan_masuk()
-RETURNS TRIGGER LANGUAGE plpgsql SET search_path = public AS $$
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE v_cabang TEXT;
 BEGIN
   SELECT id_cabang INTO v_cabang FROM public.penjualan WHERE id_penjualan = NEW.id_penjualan;
