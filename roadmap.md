@@ -8,4 +8,4 @@
 - [x] Database Microsoft Access (.accdb) sama dengan prototype
 - [x] Tambahkan master tax dan relasi PPN pada salinan Excel kiriman; periksa rumus dan data asli.
 - [x] Remix: isi ulang database yang kosong dengan data awal, sumber SQL dipindah ke db/prototype_database.sql
-- [ ] Setiap pendaftaran email/kata sandi otomatis mendapat role admin; uji alur sign-up dan bersihkan akun uji
+- [x] Setiap pendaftaran email/kata sandi otomatis mendapat role admin; trigger, akses dashboard, dan tes aturan sudah diverifikasi
