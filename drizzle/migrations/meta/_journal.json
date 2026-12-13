@@ -8,6 +8,13 @@
       "when": 1797090862274,
       "tag": "0000_isi_data_awal_nusa_elektronika",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797128100214,
+      "tag": "0001_admin_untuk_pendaftaran_email",
+      "breakpoints": true
     }
   ]
 }

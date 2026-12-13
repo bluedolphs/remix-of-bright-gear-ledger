@@ -72,7 +72,7 @@ function LoginPage() {
           <p className="eyebrow">Area staf</p>
           <h1 className="mt-1 text-3xl font-black">{mode === "masuk" ? "Masuk admin" : "Daftar akun staf"}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Akun pertama yang terdaftar otomatis menjadi admin.
+            Setiap akun yang mendaftar dengan email dan kata sandi otomatis menjadi admin.
           </p>
           <div className="mt-6 space-y-2">
             <Button type="button" variant="google" className="w-full" onClick={() => oauth("google")}>
