@@ -1,16 +1,17 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2, Wrench } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { IdChip } from "@/components/site/IdChip";
 import { useCart } from "@/lib/cart";
-import { cabangQuery } from "@/lib/katalog";
+import { cabangQuery, jasaInstalasiQuery } from "@/lib/katalog";
 import { formatRupiah } from "@/lib/format";
 import { buatPesananOnline } from "@/lib/pesanan";
 
@@ -31,8 +32,9 @@ export const Route = createFileRoute("/keranjang")({
 const METODE = ["Transfer Bank", "QRIS", "Kartu Kredit", "Debit"] as const;
 
 function KeranjangPage() {
-  const { items, total, setJumlah, remove, clear } = useCart();
+  const { items, total, jasa, toggleJasa, setJumlah, remove, clear } = useCart();
   const { data: cabang } = useQuery(cabangQuery);
+  const { data: layanan } = useQuery(jasaInstalasiQuery);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
@@ -54,6 +56,7 @@ function KeranjangPage() {
     try {
       const res = await buatPesananOnline({
         ...form,
+        jasa,
         items: items.map((i) => ({ id_produk: i.id_produk, jumlah: i.jumlah })),
       });
       await navigate({ to: "/pesanan/$id", params: { id: res.id_penjualan } });
@@ -98,7 +101,9 @@ function KeranjangPage() {
                 </div>
               ))}
               <div className="flex items-center justify-between p-4">
-                <span className="text-muted-foreground">Total</span>
+                <span className="text-muted-foreground">
+                  Total barang{jasa.length > 0 && <span className="block text-xs">Biaya instalasi dikonfirmasi cabang</span>}
+                </span>
                 <span className="price-tag text-2xl">{formatRupiah(total)}</span>
               </div>
             </div>
@@ -135,6 +140,27 @@ function KeranjangPage() {
                   </SelectContent>
                 </Select>
               </div>
+              <fieldset className="rounded-md border p-4">
+                <legend className="px-1 text-sm font-medium">Jasa instalasi (opsional)</legend>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Pilih layanan yang dibutuhkan. Biaya belum termasuk total barang dan akan dikonfirmasi cabang sebelum pemasangan.
+                </p>
+                <div className="mt-4 space-y-3">
+                  {(layanan ?? []).map((l) => (
+                    <div key={l.id_jasa} className="flex items-center gap-3 rounded-md border px-3 py-3">
+                      <Checkbox
+                        id={`jasa-${l.id_jasa}`}
+                        checked={jasa.includes(l.id_jasa)}
+                        onCheckedChange={() => toggleJasa(l.id_jasa)}
+                      />
+                      <Label htmlFor={`jasa-${l.id_jasa}`} className="flex cursor-pointer items-center gap-2 font-normal">
+                        <Wrench className="size-4 text-primary" /> {l.nama_jasa}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-4 text-xs text-muted-foreground">Tidak memilih layanan? Pesanan diproses tanpa instalasi.</p>
+              </fieldset>
               <Button type="submit" variant="hero" size="xl" className="w-full" disabled={loading}>
                 {loading ? "Memproses..." : `Buat pesanan · ${formatRupiah(total)}`}
               </Button>

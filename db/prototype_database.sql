@@ -56,6 +56,16 @@ CREATE TABLE public.produk (
   status        TEXT NOT NULL DEFAULT 'Aktif' CHECK (status IN ('Aktif', 'Nonaktif'))
 );
 
+CREATE TABLE public.jasa_instalasi (
+  id_jasa     TEXT PRIMARY KEY,
+  id_kategori TEXT NOT NULL REFERENCES public.kategori(id_kategori),
+  nama_jasa   TEXT NOT NULL UNIQUE,
+  deskripsi   TEXT NOT NULL,
+  cakupan     TEXT NOT NULL,
+  gambar_url  TEXT,
+  status      TEXT NOT NULL DEFAULT 'Aktif' CHECK (status IN ('Aktif', 'Nonaktif'))
+);
+
 CREATE TABLE public.stok (
   id_cabang TEXT NOT NULL REFERENCES public.cabang(id_cabang),
   id_produk TEXT NOT NULL REFERENCES public.produk(id_produk),
@@ -108,6 +118,13 @@ CREATE TABLE public.detail_penjualan (
   subtotal            NUMERIC(14,2) GENERATED ALWAYS AS (jumlah * harga_satuan) STORED
 );
 
+CREATE TABLE public.penjualan_jasa (
+  id_penjualan TEXT NOT NULL REFERENCES public.penjualan(id_penjualan) ON DELETE CASCADE,
+  id_jasa      TEXT NOT NULL REFERENCES public.jasa_instalasi(id_jasa),
+  status       TEXT NOT NULL DEFAULT 'Dipesan' CHECK (status IN ('Dipesan', 'Dijadwalkan', 'Selesai', 'Dibatalkan')),
+  PRIMARY KEY (id_penjualan, id_jasa)
+);
+
 CREATE TABLE public.pembelian (
   id_pembelian TEXT PRIMARY KEY DEFAULT ('PBL' || lpad(nextval('public.seq_pembelian')::text, 4, '0')),
   tanggal      TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -132,6 +149,9 @@ CREATE INDEX idx_produk_merek ON public.produk(id_merek);
 CREATE INDEX idx_penjualan_cabang ON public.penjualan(id_cabang);
 CREATE INDEX idx_penjualan_pelanggan ON public.penjualan(id_pelanggan);
 CREATE INDEX idx_detail_penjualan_penjualan ON public.detail_penjualan(id_penjualan);
+CREATE INDEX idx_jasa_instalasi_kategori ON public.jasa_instalasi(id_kategori);
+CREATE INDEX idx_jasa_instalasi_status ON public.jasa_instalasi(status);
+CREATE INDEX idx_penjualan_jasa_jasa ON public.penjualan_jasa(id_jasa, id_penjualan);
 CREATE INDEX idx_detail_pembelian_pembelian ON public.detail_pembelian(id_pembelian);
 CREATE INDEX pelanggan_checkout_token_idx ON public.pelanggan(checkout_token) WHERE checkout_token IS NOT NULL;
 CREATE INDEX penjualan_checkout_token_idx ON public.penjualan(checkout_token) WHERE checkout_token IS NOT NULL;
@@ -215,6 +235,13 @@ INSERT INTO public.produk (id_produk, id_kategori, id_merek, nama_produk, model,
 ('PRD030', 'KTG08', 'MRK10', 'Philips Air Fryer 4,1L', 'HD9252', 1100000, 1399000, 24, 'Kapasitas 4,1 liter, Rapid Air, tanpa minyak.');
 
 UPDATE public.produk SET gambar_url = '/images/kategori/' || lower(id_kategori) || '.jpg';
+
+INSERT INTO public.jasa_instalasi
+  (id_jasa, id_kategori, nama_jasa, deskripsi, cakupan, gambar_url, status)
+VALUES
+('JSI001', 'KTG04', 'Instalasi AC', 'Konsultasi posisi unit indoor dan outdoor, jalur pipa, serta kebutuhan pemasangan AC.', 'Pemasangan unit & pemeriksaan fungsi', '/images/kategori/ktg04.jpg', 'Aktif'),
+('JSI002', 'KTG01', 'Instalasi TV', 'Konsultasi penempatan televisi, pemasangan bracket, dan pengaturan awal perangkat.', 'Penempatan TV & pengaturan awal', '/images/kategori/ktg01.jpg', 'Aktif'),
+('JSI003', 'KTG03', 'Instalasi Mesin Cuci', 'Konsultasi penempatan mesin, sambungan air, dan saluran pembuangan sesuai kondisi rumah.', 'Sambungan air & uji fungsi', '/images/kategori/ktg03.jpg', 'Aktif');
 
 -- Stok awal setiap produk di setiap cabang (rumus tetap agar hasilnya selalu sama: 3 s/d 22 unit)
 INSERT INTO public.stok (id_cabang, id_produk, jumlah)

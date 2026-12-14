@@ -29,6 +29,13 @@
       "when": 1797129061256,
       "tag": "0003_batasi_pemanggilan_trigger_penjualan",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797219285168,
+      "tag": "0004_tambahkan_jasa_instalasi_pesanan",
+      "breakpoints": true
     }
   ]
 }

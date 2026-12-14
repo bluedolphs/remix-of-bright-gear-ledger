@@ -53,6 +53,16 @@ export const ambilCabang = createServerFn({ method: "GET" }).handler(async () =>
   return data;
 });
 
+export const ambilJasaInstalasi = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await klienPublik()
+    .from("jasa_instalasi")
+    .select("id_jasa, id_kategori, nama_jasa, deskripsi, cakupan, gambar_url, status")
+    .eq("status", "Aktif")
+    .order("id_jasa");
+  if (error) throw new Error("Jasa instalasi gagal dimuat");
+  return data;
+});
+
 export const ambilProdukDetail = createServerFn({ method: "GET" })
   .inputValidator((input: unknown) => z.object({ id: z.string().regex(/^PRD\d{3,}$/) }).parse(input))
   .handler(async ({ data: { id } }) => {

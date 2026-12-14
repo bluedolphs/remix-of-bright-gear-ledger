@@ -1,6 +1,6 @@
 import json, datetime
 d = json.load(open("data.json"))
-ORDER = ["kategori","merek","supplier","cabang","produk","stok","pelanggan","karyawan","penjualan","detail_penjualan","pembelian","detail_pembelian"]
+ORDER = ["kategori","merek","supplier","cabang","produk","jasa_instalasi","stok","pelanggan","karyawan","penjualan","detail_penjualan","penjualan_jasa","pembelian","detail_pembelian"]
 IDFMT = {"id_kategori":"KTG01","id_merek":"MRK01","id_supplier":"SUP01","id_cabang":"CBG01","id_produk":"PRD001","id_pelanggan":"PLG001",
          "id_karyawan":"KRY001","id_penjualan":"PJL0001","id_detail_penjualan":"DPJ0001","id_pembelian":"PBL0001","id_detail_pembelian":"DPB0001"}
 RULE = {

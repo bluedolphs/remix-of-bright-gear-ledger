@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 const NAV = [
   { to: "/produk", label: "Semua Produk" },
   { to: "/cabang", label: "Cabang Toko" },
+  { to: "/jasa-instalasi", label: "Jasa Instalasi" },
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
@@ -17,7 +18,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <div className="bg-ink text-ink-foreground">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs">
-          <span className="font-mono text-ink-muted">Prototype tugas basis data · data contoh</span>
+          <span className="font-mono text-ink-muted">Elektronik &amp; jasa instalasi</span>
           <span className="hidden text-ink-muted sm:inline">Gratis ongkir & pasang untuk area Surabaya</span>
         </div>
       </div>
@@ -78,8 +79,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div>
             <p className="font-display text-xl font-extrabold">Nusa Elektronika</p>
             <p className="mt-2 max-w-xs text-sm text-ink-muted">
-              Prototype toko elektronik yang terhubung langsung ke database. Setiap angka dan ID di halaman ini
-              diambil dari tabel yang sama dengan file SQL.
+              Elektronik rumah dan jasa instalasi dari cabang terdekat. Stok produk, pesanan, dan layanan
+              pemasangan dikelola dalam satu sistem toko.
             </p>
           </div>
           <div className="text-sm">
@@ -88,6 +89,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <li><Link to="/produk" className="hover:text-primary">Semua produk</Link></li>
               <li><Link to="/keranjang" className="hover:text-primary">Keranjang</Link></li>
               <li><Link to="/cabang" className="hover:text-primary">Cabang toko</Link></li>
+              <li><Link to="/jasa-instalasi" className="hover:text-primary">Jasa instalasi</Link></li>
             </ul>
           </div>
           <div className="text-sm">

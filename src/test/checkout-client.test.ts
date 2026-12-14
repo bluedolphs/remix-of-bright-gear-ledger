@@ -13,6 +13,10 @@ const triggerSql = readFileSync(
   resolve(__dirname, "../../drizzle/migrations/0003_batasi_pemanggilan_trigger_penjualan.sql"),
   "utf8",
 );
+const jasaSql = readFileSync(
+  resolve(__dirname, "../../drizzle/migrations/0004_tambahkan_jasa_instalasi_pesanan.sql"),
+  "utf8",
+);
 
 describe("Checkout static SPA", () => {
   it("tidak memakai server function atau service role key", () => {
@@ -29,7 +33,8 @@ describe("Checkout static SPA", () => {
     expect(frontend).toContain('from("pelanggan")');
     expect(frontend).toContain('from("penjualan")');
     expect(frontend).toContain('from("detail_penjualan")');
-    expect(frontend.match(/\.insert\(/g)).toHaveLength(3);
+    expect(frontend).toContain('from("penjualan_jasa")');
+    expect(frontend.match(/\.insert\(/g)).toHaveLength(4);
   });
 
   it("RLS mengizinkan insert dan select pesanan dengan token checkout", () => {
@@ -44,6 +49,15 @@ describe("Checkout static SPA", () => {
       expect(sql).toContain(`CREATE POLICY "${policy}"`);
     }
     expect(sql).toContain("checkout_token = (select public.checkout_header('x-checkout-token'))");
+  });
+
+  it("jasa instalasi tersimpan dengan token checkout dan tidak menjadi detail barang", () => {
+    expect(frontend).toContain('from("penjualan_jasa")');
+    expect(frontend).toContain('status: "Dipesan"');
+    expect(frontend).not.toContain("total_instalasi");
+    expect(jasaSql).toContain('CREATE POLICY "Checkout memilih jasa pesanan"');
+    expect(jasaSql).toContain('CREATE POLICY "Checkout membaca jasa pesanan sendiri"');
+    expect(jasaSql).toContain("pj.checkout_token = (select public.checkout_header('x-checkout-token'))");
   });
 
   it("trigger stok tidak dapat dipanggil langsung sebagai API publik", () => {

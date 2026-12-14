@@ -75,7 +75,7 @@ function Index() {
       <section className="border-b bg-card">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:grid-cols-3">
           {[
-            { icon: Truck, t: "Gratis antar & pasang", d: "Untuk AC, TV, dan kulkas" },
+            { icon: Truck, t: "Jasa instalasi tersedia", d: "Untuk AC, TV, dan mesin cuci" },
             { icon: ShieldCheck, t: "Garansi resmi", d: "12 – 60 bulan sesuai merek" },
             { icon: Database, t: "Stok real-time", d: "Tersambung ke tabel stok" },
           ].map((f) => (

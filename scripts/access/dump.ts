@@ -2,7 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { readFileSync, writeFileSync } from "node:fs";
 const db = new PGlite();
 await db.exec(readFileSync("/dev-server/db/prototype_database.sql", "utf8"));
-const tabel = ["kategori","merek","supplier","cabang","produk","stok","pelanggan","karyawan","penjualan","detail_penjualan","pembelian","detail_pembelian"];
+const tabel = ["kategori","merek","supplier","cabang","produk","jasa_instalasi","stok","pelanggan","karyawan","penjualan","detail_penjualan","penjualan_jasa","pembelian","detail_pembelian"];
 const out: any = { tabel: {}, kolom: {}, fk: [], pk: {} };
 for (const t of tabel) {
   out.kolom[t] = (await db.query(`SELECT column_name, data_type, character_maximum_length, numeric_precision, numeric_scale, is_nullable, column_default, is_generated

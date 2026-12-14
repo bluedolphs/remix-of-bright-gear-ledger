@@ -184,6 +184,52 @@ export type Database = {
           },
         ]
       }
+      jasa_instalasi: {
+        Row: {
+          cakupan: string
+          deskripsi: string
+          gambar_url: string | null
+          id_jasa: string
+          id_kategori: string
+          nama_jasa: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          cakupan: string
+          deskripsi: string
+          gambar_url?: string | null
+          id_jasa: string
+          id_kategori: string
+          nama_jasa: string
+          status?: string
+        }
+        Update: {
+          cakupan?: string
+          deskripsi?: string
+          gambar_url?: string | null
+          id_jasa?: string
+          id_kategori?: string
+          nama_jasa?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "jasa_instalasi_id_kategori_fkey"
+            columns: ["id_kategori"]
+            isOneToOne: false
+            referencedRelation: "kategori"
+            referencedColumns: ["id_kategori"]
+          },
+          {
+            foreignKeyName: "jasa_instalasi_id_kategori_fkey"
+            columns: ["id_kategori"]
+            isOneToOne: false
+            referencedRelation: "v_katalog_produk"
+            referencedColumns: ["id_kategori"]
+          },
+        ]
+      }
       karyawan: {
         Row: {
           email: string | null
@@ -501,6 +547,40 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "v_pelanggan_teratas"
             referencedColumns: ["id_pelanggan"]
+          },
+        ]
+      }
+      penjualan_jasa: {
+        Row: {
+          id_jasa: string
+          id_penjualan: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          id_jasa: string
+          id_penjualan: string
+          status?: string
+        }
+        Update: {
+          id_jasa?: string
+          id_penjualan?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "penjualan_jasa_id_jasa_fkey"
+            columns: ["id_jasa"]
+            isOneToOne: false
+            referencedRelation: "jasa_instalasi"
+            referencedColumns: ["id_jasa"]
+          },
+          {
+            foreignKeyName: "penjualan_jasa_id_penjualan_fkey"
+            columns: ["id_penjualan"]
+            isOneToOne: false
+            referencedRelation: "penjualan"
+            referencedColumns: ["id_penjualan"]
           },
         ]
       }

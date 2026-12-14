@@ -8,6 +8,7 @@ export const ID_FORMAT = {
   supplier: { prefix: "SUP", digits: 2, contoh: "SUP01" },
   cabang: { prefix: "CBG", digits: 2, contoh: "CBG01" },
   produk: { prefix: "PRD", digits: 3, contoh: "PRD001" },
+  jasa_instalasi: { prefix: "JSI", digits: 3, contoh: "JSI001" },
   pelanggan: { prefix: "PLG", digits: 3, contoh: "PLG001" },
   karyawan: { prefix: "KRY", digits: 3, contoh: "KRY001" },
   penjualan: { prefix: "PJL", digits: 4, contoh: "PJL0001" },

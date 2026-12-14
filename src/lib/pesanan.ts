@@ -10,6 +10,7 @@ const pesananSchema = z.object({
   kota: z.string().trim().min(2).max(60),
   id_cabang: z.string().regex(/^CBG\d{2}$/),
   metode: z.enum(["Transfer Bank", "QRIS", "Kartu Kredit", "Debit"]),
+  jasa: z.array(z.string().regex(/^JSI\d{3}$/)).max(3).default([]),
   items: z
     .array(z.object({ id_produk: z.string().regex(/^PRD\d{3,}$/), jumlah: z.number().int().min(1).max(20) }))
     .min(1)
@@ -85,6 +86,17 @@ export async function buatPesananOnline(input: unknown) {
   const harga = new Map((produk ?? []).map((p) => [p.id_produk, Number(p.harga_jual)]));
   if (ids.some((id) => !harga.has(id))) throw new Error("Ada produk yang sudah tidak aktif.");
 
+  const idsJasa = [...new Set(data.jasa)];
+  if (idsJasa.length > 0) {
+    const { data: jasaAktif, error: errorJasa } = await supabase
+      .from("jasa_instalasi")
+      .select("id_jasa")
+      .in("id_jasa", idsJasa)
+      .eq("status", "Aktif");
+    if (errorJasa) throw new Error(errorJasa.message);
+    if ((jasaAktif ?? []).length !== idsJasa.length) throw new Error("Ada jasa instalasi yang sudah tidak aktif.");
+  }
+
   const { data: pelangganLama, error: errorCari } = await supabase
     .from("pelanggan")
     .select("id_pelanggan")
@@ -134,6 +146,13 @@ export async function buatPesananOnline(input: unknown) {
   );
   if (errorDetail) throw new Error(errorDetail.message);
 
+  if (idsJasa.length > 0) {
+    const { error: errorJasaPesanan } = await supabase.from("penjualan_jasa").insert(
+      idsJasa.map((idJasa) => ({ id_penjualan: penjualan.id_penjualan, id_jasa: idJasa, status: "Dipesan" })),
+    );
+    if (errorJasaPesanan) throw new Error(errorJasaPesanan.message);
+  }
+
   simpanAkses(penjualan.id_penjualan, {
     token,
     nama_depan: data.nama.split(" ")[0] ?? data.nama,
@@ -152,7 +171,7 @@ export async function ambilPesanan(idPenjualan: string) {
   const { data: pj, error } = await supabase
     .from("penjualan")
     .select(
-      "id_penjualan, tanggal, kanal, metode_pembayaran, status, total, id_pelanggan, id_cabang, cabang(nama_cabang, kota), detail_penjualan(id_detail_penjualan, id_produk, jumlah, harga_satuan, subtotal, produk(nama_produk))",
+      "id_penjualan, tanggal, kanal, metode_pembayaran, status, total, id_pelanggan, id_cabang, cabang(nama_cabang, kota), detail_penjualan(id_detail_penjualan, id_produk, jumlah, harga_satuan, subtotal, produk(nama_produk)), penjualan_jasa(id_jasa, status, jasa_instalasi(nama_jasa))",
     )
     .eq("id_penjualan", idPenjualan)
     .eq("kanal", "Online")
@@ -170,6 +189,11 @@ export async function ambilPesanan(idPenjualan: string) {
     nama_depan: akses.nama_depan,
     id_cabang: pj.id_cabang,
     nama_cabang: pj.cabang?.nama_cabang ?? "",
+    jasa: (pj.penjualan_jasa ?? []).map((j) => ({
+      id_jasa: j.id_jasa,
+      nama_jasa: j.jasa_instalasi?.nama_jasa ?? "",
+      status: j.status,
+    })),
     items: (pj.detail_penjualan ?? []).map((d) => ({
       id_detail_penjualan: d.id_detail_penjualan,
       id_produk: d.id_produk,

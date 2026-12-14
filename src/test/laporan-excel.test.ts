@@ -20,6 +20,15 @@ describe("Ekspor Excel laporan", () => {
     expect(rows[4]![0]).toMatchObject({ value: "PJL0001" });
   });
 
+  it("jasa instalasi diekspor terpisah tanpa mengubah total barang", () => {
+    const transaksi = jual("PJL0001", "Diproses", 1000);
+    transaksi.penjualan_jasa = [{ id_jasa: "JSI002", status: "Dipesan", jasa_instalasi: { nama_jasa: "Instalasi TV" } }];
+    const sheets = laporanPenjualan({ transaksi: [transaksi], perCabang: [], perBulan: [], terlaris: [] });
+    const jasa = sheets.find((s) => s.nama === "Jasa Instalasi");
+    expect(jasa?.baris).toEqual([["PJL0001", new Date("2026-10-01T10:00:00.000Z"), "Diproses", "JSI002", "Instalasi TV", "Dipesan"]]);
+    expect(sheets[0]?.baris[0]?.[12]).toBe(1000);
+  });
+
   it("matriks stok: cabang tanpa data = 0 dan total stok = SUM semua cabang", () => {
     const m = matriksStok(
       [

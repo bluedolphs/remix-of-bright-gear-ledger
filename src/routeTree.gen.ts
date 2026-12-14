@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CabangRouteImport } from './routes/cabang'
+import { Route as JasaInstalasiRouteImport } from './routes/jasa-instalasi'
 import { Route as KeranjangRouteImport } from './routes/keranjang'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -41,6 +42,11 @@ const AdminRoute = AdminRouteImport.update({
 const CabangRoute = CabangRouteImport.update({
   id: '/cabang',
   path: '/cabang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JasaInstalasiRoute = JasaInstalasiRouteImport.update({
+  id: '/jasa-instalasi',
+  path: '/jasa-instalasi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KeranjangRoute = KeranjangRouteImport.update({
@@ -123,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/cabang': typeof CabangRoute
+  '/jasa-instalasi': typeof JasaInstalasiRoute
   '/keranjang': typeof KeranjangRoute
   '/login': typeof LoginRoute
   '/admin/karyawan': typeof AdminKaryawanRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cabang': typeof CabangRoute
+  '/jasa-instalasi': typeof JasaInstalasiRoute
   '/keranjang': typeof KeranjangRoute
   '/login': typeof LoginRoute
   '/admin/karyawan': typeof AdminKaryawanRoute
@@ -163,6 +171,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/cabang': typeof CabangRoute
+  '/jasa-instalasi': typeof JasaInstalasiRoute
   '/keranjang': typeof KeranjangRoute
   '/login': typeof LoginRoute
   '/admin/karyawan': typeof AdminKaryawanRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/cabang'
+    | '/jasa-instalasi'
     | '/keranjang'
     | '/login'
     | '/admin/karyawan'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cabang'
+    | '/jasa-instalasi'
     | '/keranjang'
     | '/login'
     | '/admin/karyawan'
@@ -224,6 +235,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/cabang'
+    | '/jasa-instalasi'
     | '/keranjang'
     | '/login'
     | '/admin/karyawan'
@@ -245,6 +257,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   CabangRoute: typeof CabangRoute
+  JasaInstalasiRoute: typeof JasaInstalasiRoute
   KeranjangRoute: typeof KeranjangRoute
   LoginRoute: typeof LoginRoute
   PesananIdRoute: typeof PesananIdRoute
@@ -273,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/cabang'
       fullPath: '/cabang'
       preLoaderRoute: typeof CabangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jasa-instalasi': {
+      id: '/jasa-instalasi'
+      path: '/jasa-instalasi'
+      fullPath: '/jasa-instalasi'
+      preLoaderRoute: typeof JasaInstalasiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/keranjang': {
@@ -415,6 +435,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   CabangRoute: CabangRoute,
+  JasaInstalasiRoute: JasaInstalasiRoute,
   KeranjangRoute: KeranjangRoute,
   LoginRoute: LoginRoute,
   PesananIdRoute: PesananIdRoute,

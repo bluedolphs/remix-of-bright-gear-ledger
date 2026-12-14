@@ -24,6 +24,7 @@ describe("Format ID sama dengan database", () => {
     expect(buatId("produk", 1)).toBe("PRD001");
     expect(buatId("penjualan", 21)).toBe("PJL0021");
     expect(buatId("kategori", 8)).toBe("KTG08");
+    expect(buatId("jasa_instalasi", 1)).toBe("JSI001");
     expect(idValid("pelanggan", "PLG015")).toBe(true);
     expect(idValid("pelanggan", "PRD015")).toBe(false);
   });

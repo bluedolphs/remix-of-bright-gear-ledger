@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { IdChip } from "@/components/site/IdChip";
@@ -101,8 +101,22 @@ function PesananPage() {
               </div>
             ))}
           </div>
+          {p.jasa.length > 0 && (
+            <div className="border-t p-6">
+              <h2 className="flex items-center gap-2 font-extrabold"><Wrench className="size-5 text-primary" /> Jasa instalasi</h2>
+              <div className="mt-3 space-y-3">
+                {p.jasa.map((j) => (
+                  <div key={j.id_jasa} className="flex items-center justify-between gap-4 text-sm">
+                    <div className="flex items-center gap-2"><IdChip id={j.id_jasa} /><span className="font-semibold">{j.nama_jasa}</span></div>
+                    <span className="text-muted-foreground">{j.status}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 text-sm text-muted-foreground">Biaya dan jadwal instalasi akan dikonfirmasi oleh cabang.</p>
+            </div>
+          )}
           <div className="flex items-center justify-between bg-muted p-6">
-            <span className="font-semibold">Total</span>
+            <span className="font-semibold">Total barang{p.jasa.length > 0 && <span className="block text-xs font-normal">Belum termasuk biaya instalasi</span>}</span>
             <span className="price-tag text-2xl">{formatRupiah(p.total)}</span>
           </div>
         </div>

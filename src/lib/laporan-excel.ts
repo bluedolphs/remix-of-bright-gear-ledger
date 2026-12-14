@@ -21,6 +21,7 @@ export type TransaksiPenjualan = {
   status: string;
   total: Num;
   detail_penjualan: { id_detail_penjualan: string; id_produk: string; jumlah: number; harga_satuan: Num; subtotal: Num; produk: Nama<"nama_produk"> }[];
+  penjualan_jasa?: { id_jasa: string; status: string; jasa_instalasi: Nama<"nama_jasa"> }[];
 };
 
 export type TransaksiPembelian = {
@@ -80,6 +81,22 @@ export function laporanPenjualan(d: { transaksi: TransaksiPenjualan[]; perCabang
         urut(t.detail_penjualan, "id_detail_penjualan").map((x) => [
           x.id_detail_penjualan, t.id_penjualan, keJamJakarta(t.tanggal), t.status, x.id_produk,
           x.produk?.nama_produk ?? null, x.jumlah, n(x.harga_satuan), n(x.subtotal) ?? x.jumlah * Number(x.harga_satuan),
+        ]),
+      ),
+    },
+    {
+      nama: "Jasa Instalasi",
+      judul: "Jasa Instalasi pada Pesanan (penjualan_jasa)",
+      kolomStatusBatal: 3,
+      kolom: [
+        { label: "id_penjualan", lebar: 13 }, { label: "tanggal", tipe: "tanggal" },
+        { label: "status_penjualan", lebar: 16 }, { label: "id_jasa", lebar: 10 },
+        { label: "nama_jasa", lebar: 24 }, { label: "status_instalasi", lebar: 17 },
+      ],
+      baris: transaksi.flatMap((t) =>
+        urut(t.penjualan_jasa ?? [], "id_jasa").map((j) => [
+          t.id_penjualan, keJamJakarta(t.tanggal), t.status, j.id_jasa,
+          j.jasa_instalasi?.nama_jasa ?? null, j.status,
         ]),
       ),
     },

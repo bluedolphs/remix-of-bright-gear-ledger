@@ -23,7 +23,7 @@ def cari(teks):
 i_data, i_trig, i_view = cari("-- DATA AWAL") - 1, cari("-- TRIGGER: STOK") - 1, cari("-- QUERY LAPORAN (VIEW)") - 1
 i_struk = cari("-- ---------- SEQUENCE")
 bagian = {
-    "01_struktur_tabel.sql": ("STRUKTUR TABEL (sequence ID, 12 tabel, primary key, foreign key, index)", SRC[i_struk:i_data]),
+    "01_struktur_tabel.sql": ("STRUKTUR TABEL (sequence ID, 14 tabel, primary key, foreign key, index)", SRC[i_struk:i_data]),
     "02_data_awal.sql": ("DATA AWAL (jalankan setelah 01_struktur_tabel.sql)", SRC[i_data:i_trig]),
     "03_trigger_dan_fungsi.sql": ("TRIGGER & FUNGSI (stok otomatis, pembatalan, checkout online)", SRC[i_trig:i_view]),
     "04_query_laporan.sql": ("QUERY LAPORAN Q01-Q09 sebagai VIEW (sama persis dengan menu Query Laporan di aplikasi)", SRC[i_view:]),
@@ -54,6 +54,8 @@ TABEL = {
     "kategori": "Kategori produk (TV, kulkas, AC, ...)", "merek": "Merek / brand produk",
     "supplier": "Pemasok barang", "cabang": "Toko cabang", "produk": "Barang yang dijual",
     "stok": "Jumlah stok setiap produk di setiap cabang", "pelanggan": "Pembeli (toko & online)",
+    "jasa_instalasi": "Layanan pemasangan AC, TV, dan mesin cuci",
+    "penjualan_jasa": "Jasa instalasi yang dipilih pada pesanan",
     "karyawan": "Karyawan per cabang", "penjualan": "Transaksi penjualan (header)",
     "detail_penjualan": "Barang di setiap penjualan", "pembelian": "Pembelian barang ke supplier (header)",
     "detail_pembelian": "Barang di setiap pembelian",
@@ -113,7 +115,7 @@ baris = [
     ("", ISI),
     ("File SQL (jalankan di PostgreSQL 15+):", TEBAL),
     ("00_database_lengkap.sql  - semua bagian sekaligus", ISI),
-    ("01_struktur_tabel.sql    - sequence ID, 12 tabel, PK, FK, index", ISI),
+    ("01_struktur_tabel.sql    - sequence ID, 14 tabel, PK, FK, index", ISI),
     ("02_data_awal.sql         - data contoh semua tabel", ISI),
     ("03_trigger_dan_fungsi.sql - stok otomatis berkurang/bertambah, checkout online", ISI),
     ("04_query_laporan.sql     - 9 query laporan (VIEW) + contoh SELECT", ISI),
@@ -127,7 +129,8 @@ for r, (t, f) in enumerate(baris, 1):
     ws.cell(row=r, column=1, value=t).font = f
 idfmt = [("kategori", "KTG01"), ("merek", "MRK01"), ("supplier", "SUP01"), ("cabang", "CBG01"), ("produk", "PRD001"),
          ("pelanggan", "PLG001"), ("karyawan", "KRY001"), ("penjualan", "PJL0001"), ("detail_penjualan", "DPJ0001"),
-         ("pembelian", "PBL0001"), ("detail_pembelian", "DPB0001"), ("stok", "(id_cabang, id_produk)")]
+         ("pembelian", "PBL0001"), ("detail_pembelian", "DPB0001"), ("stok", "(id_cabang, id_produk)"),
+         ("jasa_instalasi", "JSI001"), ("penjualan_jasa", "(id_penjualan, id_jasa)")]
 r0 = len(baris) + 1
 for c, h in enumerate(["tabel", "contoh ID"], 1):
     x = ws.cell(row=r0, column=c, value=h); x.font = HEAD; x.fill = FILL

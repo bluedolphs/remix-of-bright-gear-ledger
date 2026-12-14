@@ -17,7 +17,7 @@ async function eksporPenjualan() {
   const [t, c, b, p] = await Promise.all([
     supabase
       .from("penjualan")
-      .select("*, pelanggan(nama_pelanggan), cabang(nama_cabang), karyawan(nama_karyawan), detail_penjualan(id_detail_penjualan, id_produk, jumlah, harga_satuan, subtotal, produk(nama_produk))")
+      .select("*, pelanggan(nama_pelanggan), cabang(nama_cabang), karyawan(nama_karyawan), detail_penjualan(id_detail_penjualan, id_produk, jumlah, harga_satuan, subtotal, produk(nama_produk)), penjualan_jasa(id_jasa, status, jasa_instalasi(nama_jasa))")
       .order("id_penjualan"),
     supabase.from("v_penjualan_per_cabang").select("*"),
     supabase.from("v_penjualan_per_bulan").select("*"),
@@ -38,7 +38,7 @@ function Page() {
   const q = useAdminQuery(["admin-penjualan"], async () => {
     const { data, error } = await supabase
       .from("penjualan")
-      .select("*, pelanggan(nama_pelanggan), detail_penjualan(id_detail_penjualan, id_produk, jumlah)")
+      .select("*, pelanggan(nama_pelanggan), detail_penjualan(id_detail_penjualan, id_produk, jumlah), penjualan_jasa(id_jasa, status, jasa_instalasi(nama_jasa))")
       .order("id_penjualan", { ascending: false });
     if (error) throw error;
     return data;
@@ -71,6 +71,13 @@ function Page() {
           { key: "kanal", label: "kanal" },
           { key: "detail", label: "detail", render: (r) => (
             <span className="flex flex-wrap gap-1">{r.detail_penjualan.map((d) => <IdChip key={d.id_detail_penjualan} id={`${d.id_produk}×${d.jumlah}`} />)}</span>
+          ) },
+          { key: "jasa", label: "jasa_instalasi", render: (r) => (
+            <span className="flex flex-wrap gap-1">
+              {r.penjualan_jasa.length > 0
+                ? r.penjualan_jasa.map((j) => <IdChip key={j.id_jasa} id={`${j.id_jasa} · ${j.jasa_instalasi?.nama_jasa ?? "Instalasi"}`} />)
+                : "—"}
+            </span>
           ) },
           { key: "total", label: "total", align: "right", render: (r) => formatRupiah(r.total) },
           { key: "status", label: "status", render: (r) => (
